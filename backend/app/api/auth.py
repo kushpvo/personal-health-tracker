@@ -104,8 +104,15 @@ def refresh(
     if not user or not user.is_active:
         raise HTTPException(status_code=401, detail="User not found or inactive")
 
-    record.revoked = True
-    db.commit()
+    # Claim the refresh token once; revocation and its replacement commit together.
+    claimed = db.query(RefreshToken).filter(
+        RefreshToken.id == record.id,
+        RefreshToken.revoked == False,
+        RefreshToken.expires_at > datetime.now(timezone.utc),
+    ).update({RefreshToken.revoked: True}, synchronize_session=False)
+    if claimed != 1:
+        db.rollback()
+        raise HTTPException(status_code=401, detail="Invalid or expired refresh token")
     return _issue_tokens(user, db, response)
 
 

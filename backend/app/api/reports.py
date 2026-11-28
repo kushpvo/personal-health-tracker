@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 
 from app.core.auth import get_effective_user_id
 from app.db.database import get_db
-from app.db.models import Biomarker, Report, ReportResult, UnknownBiomarker
+from app.db.models import Biomarker, Report, ReportResult
 from app.schemas.schemas import (
     BiomarkerInfo,
     BiomarkerSummary,
@@ -19,10 +19,9 @@ from app.schemas.schemas import (
     ReportStatus,
     ReportUploadResponse,
     ReviewReportInput,
-    NewResultInput,
 )
 from app.services.pipeline import run_pipeline
-from app.services.unit_converter import convert_to_default_unit
+from app.services.unit_converter import legacy_zone, convert_to_default_unit
 
 router = APIRouter(prefix="/api/reports", tags=["reports"])
 
@@ -35,21 +34,6 @@ ALLOWED_EXTENSIONS = {".pdf", ".png", ".jpg", ".jpeg", ".tiff", ".tif", ".bmp"}
 def _uploads_dir() -> str:
     os.makedirs(UPLOADS_DIR, exist_ok=True)
     return UPLOADS_DIR
-
-
-def _compute_zone(value: float, b: Biomarker) -> str:
-    opt_min = b.optimal_min
-    opt_max = b.optimal_max
-    suf_min = b.sufficient_min
-    suf_max = b.sufficient_max
-
-    if opt_min is not None and opt_max is not None:
-        if opt_min <= value <= opt_max:
-            return "optimal"
-    if suf_min is not None and suf_max is not None:
-        if suf_min <= value <= suf_max:
-            return "sufficient"
-    return "out_of_range"
 
 
 @router.post("", response_model=ReportUploadResponse, status_code=201)
@@ -250,7 +234,8 @@ def get_report_summary(
         b = r.biomarker
         if not b:
             continue
-        zone = _compute_zone(r.value, b)
+        value, unit = convert_to_default_unit(r.value, r.unit, b)
+        zone = legacy_zone(value, unit, b)
         summaries.append(
             BiomarkerSummary(
                 biomarker=BiomarkerInfo(
@@ -264,8 +249,8 @@ def get_report_summary(
                     sufficient_max=b.sufficient_max,
                     alternate_units=b.alternate_units or [],
                 ),
-                latest_value=r.value,
-                latest_unit=r.unit,
+                latest_value=value,
+                latest_unit=unit,
                 latest_date=report.sample_date,
                 latest_zone=zone,
                 result_count=1,
@@ -274,27 +259,19 @@ def get_report_summary(
     return summaries
 
 
-@router.post("/{report_id}/reprocess", status_code=202)
+@router.post("/{report_id}/reprocess", status_code=409)
 def reprocess_report(
     report_id: int,
-    background_tasks: BackgroundTasks,
     db: Session = Depends(get_db),
     effective_user_id: int = Depends(get_effective_user_id),
 ):
     report = db.query(Report).filter(Report.id == report_id).first()
     if not report or report.user_id != effective_user_id:
         raise HTTPException(status_code=404, detail="Report not found.")
-    if not os.path.exists(report.file_path):
-        raise HTTPException(status_code=404, detail="Original file no longer on disk.")
-
-    db.query(ReportResult).filter(ReportResult.report_id == report_id).delete()
-    report.status = "pending"
-    report.error_message = None
-    report.ocr_raw_text = None
-    db.commit()
-
-    background_tasks.add_task(run_pipeline, report.id, db)
-    return {"id": report.id, "status": "pending"}
+    raise HTTPException(
+        status_code=409,
+        detail="OCR reprocessing is temporarily unavailable to protect saved results.",
+    )
 
 
 @router.put("/{report_id}/review", response_model=ReportStatus)
@@ -308,6 +285,22 @@ def submit_review(
     if not report or report.user_id != effective_user_id:
         raise HTTPException(status_code=404, detail="Report not found.")
 
+    deleted_ids = set(body.deleted_result_ids)
+    result_ids = deleted_ids | body.result_notes.keys() | {item.id for item in body.results}
+    results_by_id = {result.id: result for result in report.results if result.id in result_ids}
+    if result_ids != results_by_id.keys():
+        raise HTTPException(status_code=422, detail="Review contains an invalid report result ID.")
+
+    biomarker_ids = {
+        item.biomarker_id for item in body.results if item.biomarker_id is not None
+    } | {item.biomarker_id for item in body.new_results}
+    biomarkers_by_id = {
+        biomarker.id: biomarker
+        for biomarker in db.query(Biomarker).filter(Biomarker.id.in_(biomarker_ids))
+    }
+    if biomarker_ids != biomarkers_by_id.keys():
+        raise HTTPException(status_code=422, detail="Review contains an invalid biomarker ID.")
+
     report.report_name = body.report_name
     if body.sample_date:
         report.sample_date = body.sample_date
@@ -316,45 +309,26 @@ def submit_review(
         report.tags = body.tags
 
     # Delete removed rows
-    for del_id in body.deleted_result_ids:
-        result = (
-            db.query(ReportResult)
-            .filter(ReportResult.id == del_id, ReportResult.report_id == report_id)
-            .first()
-        )
-        if result:
-            db.delete(result)
+    for result_id in deleted_ids:
+        db.delete(results_by_id[result_id])
 
     # Update existing rows
     for item in body.results:
-        result = db.query(ReportResult).filter(ReportResult.id == item.id).first()
-        if not result:
+        if item.id in deleted_ids:
             continue
+        result = results_by_id[item.id]
 
         result.value = item.value
         result.unit = item.unit
 
         biomarker = None
-        if item.biomarker_id and result.biomarker_id != item.biomarker_id:
-            biomarker = (
-                db.query(Biomarker).filter(Biomarker.id == item.biomarker_id).first()
-            )
-            if biomarker:
-                result.biomarker_id = item.biomarker_id
-                result.is_flagged_unknown = False
-                result.human_matched = True
-
-                unknown = (
-                    db.query(UnknownBiomarker)
-                    .filter(UnknownBiomarker.raw_name == result.raw_name)
-                    .first()
-                )
-                if unknown:
-                    unknown.resolved_biomarker_id = item.biomarker_id
-        elif result.biomarker_id:
-            biomarker = (
-                db.query(Biomarker).filter(Biomarker.id == result.biomarker_id).first()
-            )
+        if item.biomarker_id is not None and result.biomarker_id != item.biomarker_id:
+            biomarker = biomarkers_by_id[item.biomarker_id]
+            result.biomarker_id = biomarker.id
+            result.is_flagged_unknown = False
+            result.human_matched = True
+        elif result.biomarker_id is not None:
+            biomarker = db.get(Biomarker, result.biomarker_id)
 
         if biomarker:
             converted_value, used_unit = convert_to_default_unit(
@@ -365,11 +339,7 @@ def submit_review(
 
     # Insert user-added rows
     for new_item in body.new_results:
-        biomarker = (
-            db.query(Biomarker).filter(Biomarker.id == new_item.biomarker_id).first()
-        )
-        if not biomarker:
-            continue
+        biomarker = biomarkers_by_id[new_item.biomarker_id]
         converted_value, used_unit = convert_to_default_unit(
             new_item.value, new_item.unit, biomarker
         )
@@ -386,16 +356,8 @@ def submit_review(
         )
 
     for result_id, note_text in body.result_notes.items():
-        result = (
-            db.query(ReportResult)
-            .filter(
-                ReportResult.id == result_id,
-                ReportResult.report_id == report_id,
-            )
-            .first()
-        )
-        if result:
-            result.notes = note_text
+        if result_id not in deleted_ids:
+            results_by_id[result_id].notes = note_text
 
     db.commit()
     return ReportStatus(

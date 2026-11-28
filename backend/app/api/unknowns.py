@@ -1,6 +1,8 @@
-from fastapi import APIRouter, Depends, HTTPException
-from sqlalchemy.orm import Session
 from typing import List
+
+from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy import case, func, select
+from sqlalchemy.orm import Session
 
 from app.core.auth import get_effective_user_id
 from app.db.database import get_db
@@ -10,36 +12,49 @@ from app.schemas.schemas import ResolveUnknownInput, UnknownBiomarkerItem
 router = APIRouter(prefix="/api/unknowns", tags=["unknowns"])
 
 
+def _unresolved_results(db: Session, user_id: int):
+    return db.query(ReportResult).filter(
+        ReportResult.report_id.in_(select(Report.id).where(Report.user_id == user_id)),
+        ReportResult.is_flagged_unknown.is_(True),
+        ReportResult.biomarker_id.is_(None),
+    )
+
+
+def _unknown_items(db: Session, user_id: int):
+    result_count = func.count(ReportResult.id)
+    return (
+        _unresolved_results(db, user_id)
+        .join(UnknownBiomarker, UnknownBiomarker.raw_name == ReportResult.raw_name)
+        .join(Report, Report.id == ReportResult.report_id)
+        .with_entities(
+            UnknownBiomarker.id,
+            ReportResult.raw_name,
+            case(
+                (
+                    func.min(ReportResult.unit) == func.max(ReportResult.unit),
+                    func.min(ReportResult.unit),
+                ),
+                else_=None,
+            ).label("raw_unit"),
+            result_count.label("times_seen"),
+            func.min(Report.uploaded_at).label("first_seen_at"),
+            func.max(Report.uploaded_at).label("last_seen_at"),
+        )
+        .group_by(UnknownBiomarker.id, ReportResult.raw_name)
+        .order_by(result_count.desc(), ReportResult.raw_name)
+    )
+
+
 @router.get("", response_model=List[UnknownBiomarkerItem])
 def list_unknowns(
     db: Session = Depends(get_db),
     effective_user_id: int = Depends(get_effective_user_id),
 ):
-    """Return unknown biomarker names seen in this user's reports, unresolved only."""
-    user_raw_names = (
-        db.query(ReportResult.raw_name)
-        .join(Report)
-        .filter(
-            Report.user_id == effective_user_id,
-            ReportResult.is_flagged_unknown == True,
-        )
-        .distinct()
-        .all()
-    )
-    names = {row[0] for row in user_raw_names}
-    if not names:
-        return []
-
-    unknowns = (
-        db.query(UnknownBiomarker)
-        .filter(
-            UnknownBiomarker.raw_name.in_(names),
-            UnknownBiomarker.resolved_biomarker_id.is_(None),
-        )
-        .order_by(UnknownBiomarker.times_seen.desc())
-        .all()
-    )
-    return unknowns
+    """Return unknown biomarker names still present in the effective user's reports."""
+    return [
+        UnknownBiomarkerItem(**row._mapping, resolved_biomarker_id=None)
+        for row in _unknown_items(db, effective_user_id).all()
+    ]
 
 
 @router.patch("/{unknown_id}/resolve", response_model=UnknownBiomarkerItem)
@@ -49,47 +64,29 @@ def resolve_unknown(
     db: Session = Depends(get_db),
     effective_user_id: int = Depends(get_effective_user_id),
 ):
-    unknown = db.query(UnknownBiomarker).filter(UnknownBiomarker.id == unknown_id).first()
-    if not unknown:
+    unknown = (
+        _unknown_items(db, effective_user_id)
+        .filter(UnknownBiomarker.id == unknown_id)
+        .first()
+    )
+    if unknown is None:
         raise HTTPException(status_code=404, detail="Unknown biomarker not found.")
 
-    biomarker = db.query(Biomarker).filter(Biomarker.id == body.biomarker_id).first()
-    if not biomarker:
+    if db.get(Biomarker, body.biomarker_id) is None:
         raise HTTPException(status_code=404, detail="Biomarker not found.")
 
-    unknown.resolved_biomarker_id = body.biomarker_id
-
-    aliases = list(biomarker.aliases or [])
-    normalized = unknown.raw_name.lower().strip()
-    if normalized not in aliases:
-        aliases.append(normalized)
-        biomarker.aliases = aliases
-
-    # Collect result IDs to update (join then update not supported in SQLAlchemy legacy query API)
-    user_report_ids = (
-        db.query(Report.id)
-        .filter(Report.user_id == effective_user_id)
-        .scalar_subquery()
+    updated = _unresolved_results(db, effective_user_id).filter(
+        ReportResult.raw_name == unknown.raw_name,
+    ).update(
+        {
+            ReportResult.biomarker_id: body.biomarker_id,
+            ReportResult.is_flagged_unknown: False,
+            ReportResult.human_matched: True,
+        },
+        synchronize_session=False,
     )
-    result_ids = [
-        r.id for r in db.query(ReportResult.id)
-        .filter(
-            ReportResult.report_id.in_(user_report_ids),
-            ReportResult.raw_name == unknown.raw_name,
-            ReportResult.is_flagged_unknown == True,
-        )
-        .all()
-    ]
-    if result_ids:
-        db.query(ReportResult).filter(ReportResult.id.in_(result_ids)).update(
-            {
-                ReportResult.biomarker_id: body.biomarker_id,
-                ReportResult.is_flagged_unknown: False,
-                ReportResult.human_matched: True,
-            },
-            synchronize_session=False,
-        )
+    if not updated:
+        raise HTTPException(status_code=404, detail="Unknown biomarker not found.")
 
     db.commit()
-    db.refresh(unknown)
-    return unknown
+    return UnknownBiomarkerItem(**unknown._mapping, resolved_biomarker_id=body.biomarker_id)

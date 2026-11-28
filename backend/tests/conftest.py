@@ -1,36 +1,56 @@
+import os
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
-from app.core.auth import create_access_token, hash_password
-from app.db.database import Base, get_db
-from app.db.models import User
-from app.main import app
+# Settings and the default engine are initialized during import.
+_collection_data_dir = TemporaryDirectory(prefix="health-tracker-tests-")
+TEST_SECRET_KEY = "test-only-signing-key-for-health-tracker-000000000000000000"
+with patch.dict(os.environ, DATA_DIR=_collection_data_dir.name, SECRET_KEY=TEST_SECRET_KEY):
+    from app import main
+    from app.api import reports
+    from app.core.auth import create_access_token, hash_password
+    from app.db.database import Base, get_db
+    from app.db.models import User
+
+app = main.app
+
+
+@pytest.fixture(autouse=True)
+def isolated_data_dir(tmp_path, monkeypatch):
+    monkeypatch.setenv("DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("SECRET_KEY", TEST_SECRET_KEY)
+    monkeypatch.setattr(reports, "DATA_DIR", str(tmp_path))
+    monkeypatch.setattr(reports, "UPLOADS_DIR", str(tmp_path / "uploads"))
 
 
 @pytest.fixture(scope="function")
-def test_db():
+def test_db(monkeypatch):
     engine = create_engine(
         "sqlite:///:memory:",
         connect_args={"check_same_thread": False},
         poolclass=StaticPool,
     )
     Base.metadata.create_all(bind=engine)
-    TestingSession = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+    testing_session = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
     def override_get_db():
-        db = TestingSession()
-        try:
+        with testing_session() as db:
             yield db
-        finally:
-            db.close()
 
-    app.dependency_overrides[get_db] = override_get_db
-    yield TestingSession()
-    app.dependency_overrides.clear()
-    Base.metadata.drop_all(bind=engine)
+    monkeypatch.setattr(main, "engine", engine)
+    monkeypatch.setattr(main, "SessionLocal", testing_session)
+    monkeypatch.setitem(app.dependency_overrides, get_db, override_get_db)
+    try:
+        with testing_session() as db:
+            yield db
+    finally:
+        engine.dispose()
 
 
 @pytest.fixture(scope="function")

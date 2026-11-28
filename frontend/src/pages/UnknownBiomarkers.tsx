@@ -60,7 +60,7 @@ export default function UnknownBiomarkers() {
         </div>
       )}
       <p className="text-sm text-gray-500">
-        Link each name to a known biomarker. Future reports with the same name will match automatically.
+        Link each name to a known biomarker in your existing reports.
       </p>
       <table className="w-full text-sm border rounded-lg overflow-hidden">
         <thead className="bg-gray-100 dark:bg-gray-800">

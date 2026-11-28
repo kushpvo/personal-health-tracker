@@ -1,0 +1,1414 @@
+{
+  "description": "Fictional report data for contract testing only.",
+  "upload_response": {
+    "id": 11,
+    "kind": "file",
+    "original_filename": "synthetic-report.pdf",
+    "uploaded_at": "2025-01-18T09:00:00Z",
+    "active_revision_id": null,
+    "draft_revision_id": null,
+    "latest_run": {
+      "id": 21,
+      "document_id": 11,
+      "base_revision_id": null,
+      "status": "queued",
+      "requested_at": "2025-01-18T09:00:00Z",
+      "started_at": null,
+      "finished_at": null,
+      "parser_version": "synthetic-1",
+      "ocr_version": null,
+      "attempt_count": 0,
+      "error_code": null,
+      "draft_revision_id": null
+    }
+  },
+  "extraction_run_response": {
+    "id": 21,
+    "document_id": 11,
+    "base_revision_id": null,
+    "status": "succeeded",
+    "requested_at": "2025-01-18T09:00:00Z",
+    "started_at": "2025-01-18T09:00:01Z",
+    "finished_at": "2025-01-18T09:00:02Z",
+    "parser_version": "synthetic-1",
+    "ocr_version": null,
+    "attempt_count": 1,
+    "error_code": null,
+    "draft_revision_id": 201
+  },
+  "extraction_page_response": {
+    "page_number": 1,
+    "text_strategy": "embedded",
+    "page_text": "Collected: 16 Jan 2025\nReport: Jan 2025\nFictional marker <5.00000000000000000001 1 3–7 H\nFictional marker <5.00000000000000000001 1 3–7 H\nFictional unmapped marker 0 custom"
+  },
+  "extracted_draft_response": {
+    "id": 201,
+    "document_id": 11,
+    "revision_number": 1,
+    "run_id": 21,
+    "parent_revision_id": null,
+    "base_revision_id": null,
+    "status": "draft",
+    "created_at": "2025-01-18T09:00:02Z",
+    "reason": "extraction_completed",
+    "confirmed_at": null,
+    "confirmation_reason": null,
+    "closed_at": null,
+    "close_reason": null,
+    "title": "Synthetic report",
+    "lab": "Fictional laboratory",
+    "report_date": {
+      "value": "2025-01",
+      "precision": "month",
+      "origin": "extracted",
+      "raw_text": "Report: Jan 2025",
+      "evidence_id": 31
+    },
+    "collection_date": {
+      "value": "2025-01-16",
+      "precision": "day",
+      "origin": "extracted",
+      "raw_text": "Collected: 16 Jan 2025",
+      "evidence_id": 31
+    },
+    "tags": [],
+    "observations": [
+      {
+        "observation_id": 101,
+        "revision_observation_id": 501,
+        "position": 1,
+        "disposition": "included",
+        "exclusion_reason": null,
+        "concept_id": 301,
+        "concept_code_id": null,
+        "run_id": 21,
+        "page_id": 31,
+        "raw": {
+          "label": "Fictional marker",
+          "value_text": "5.00000000000000000001",
+          "comparator_text": "<",
+          "unit_text": "1",
+          "interval_text": "3–7",
+          "flag_text": "H",
+          "specimen_text": null,
+          "method_text": null,
+          "code_system": null,
+          "code_text": null,
+          "source_line": "Fictional marker <5.00000000000000000001 1 3–7 H",
+          "line_start": 3,
+          "line_end": 3
+        },
+        "reviewed": {
+          "label": "Fictional marker",
+          "value": {
+            "kind": "numeric",
+            "decimal": "5.00000000000000000001",
+            "comparator": "<",
+            "text": null
+          },
+          "unit_text": "1",
+          "unit_id": 401,
+          "flag_text": "H",
+          "specimen": null,
+          "property": null,
+          "method": null,
+          "platform": null,
+          "notes": null,
+          "reported_interval": {
+            "state": "parsed",
+            "text": "3–7",
+            "unit_id": 401,
+            "bounds": {
+              "lower": "3",
+              "upper": "7",
+              "lower_inclusive": true,
+              "upper_inclusive": true
+            }
+          },
+          "match": {
+            "candidate_concept_ids": [
+              301
+            ],
+            "matcher_version": "synthetic-1",
+            "reason": "compatible_alias",
+            "evidence": [
+              {
+                "kind": "curated_alias",
+                "value": "fictional marker",
+                "concept_ids": [
+                  301
+                ]
+              }
+            ]
+          }
+        },
+        "normalization": null,
+        "interpretation": null
+      },
+      {
+        "observation_id": 102,
+        "revision_observation_id": 502,
+        "position": 2,
+        "disposition": "included",
+        "exclusion_reason": null,
+        "concept_id": 301,
+        "concept_code_id": null,
+        "run_id": 21,
+        "page_id": 31,
+        "raw": {
+          "label": "Fictional marker",
+          "value_text": "5.00000000000000000001",
+          "comparator_text": "<",
+          "unit_text": "1",
+          "interval_text": "3–7",
+          "flag_text": "H",
+          "specimen_text": null,
+          "method_text": null,
+          "code_system": null,
+          "code_text": null,
+          "source_line": "Fictional marker <5.00000000000000000001 1 3–7 H",
+          "line_start": 4,
+          "line_end": 4
+        },
+        "reviewed": {
+          "label": "Fictional marker",
+          "value": {
+            "kind": "numeric",
+            "decimal": "5.00000000000000000001",
+            "comparator": "<",
+            "text": null
+          },
+          "unit_text": "1",
+          "unit_id": 401,
+          "flag_text": "H",
+          "specimen": null,
+          "property": null,
+          "method": null,
+          "platform": null,
+          "notes": null,
+          "reported_interval": {
+            "state": "parsed",
+            "text": "3–7",
+            "unit_id": 401,
+            "bounds": {
+              "lower": "3",
+              "upper": "7",
+              "lower_inclusive": true,
+              "upper_inclusive": true
+            }
+          },
+          "match": {
+            "candidate_concept_ids": [
+              301
+            ],
+            "matcher_version": "synthetic-1",
+            "reason": "compatible_alias",
+            "evidence": [
+              {
+                "kind": "curated_alias",
+                "value": "fictional marker",
+                "concept_ids": [
+                  301
+                ]
+              }
+            ]
+          }
+        },
+        "normalization": null,
+        "interpretation": null
+      },
+      {
+        "observation_id": 103,
+        "revision_observation_id": 503,
+        "position": 3,
+        "disposition": "included",
+        "exclusion_reason": null,
+        "concept_id": null,
+        "concept_code_id": null,
+        "run_id": 21,
+        "page_id": 31,
+        "raw": {
+          "label": "Fictional unmapped marker",
+          "value_text": "0",
+          "comparator_text": null,
+          "unit_text": "custom",
+          "interval_text": null,
+          "flag_text": null,
+          "specimen_text": null,
+          "method_text": null,
+          "code_system": null,
+          "code_text": null,
+          "source_line": "Fictional unmapped marker 0 custom",
+          "line_start": 5,
+          "line_end": 5
+        },
+        "reviewed": {
+          "label": "Fictional unmapped marker",
+          "value": {
+            "kind": "numeric",
+            "decimal": "0",
+            "comparator": "=",
+            "text": null
+          },
+          "unit_text": "custom",
+          "unit_id": null,
+          "flag_text": null,
+          "specimen": null,
+          "property": null,
+          "method": null,
+          "platform": null,
+          "notes": null,
+          "reported_interval": {
+            "state": "absent",
+            "text": null,
+            "unit_id": null,
+            "bounds": null
+          },
+          "match": {
+            "candidate_concept_ids": [],
+            "matcher_version": "synthetic-1",
+            "reason": "no_match",
+            "evidence": []
+          }
+        },
+        "normalization": null,
+        "interpretation": null
+      }
+    ]
+  },
+  "draft_save_request": {
+    "reason": "Exclude repeated print line",
+    "title": "Synthetic report",
+    "lab": "Fictional laboratory",
+    "report_date": {
+      "value": "2025-01",
+      "precision": "month",
+      "origin": "extracted",
+      "raw_text": "Report: Jan 2025",
+      "evidence_id": 31
+    },
+    "collection_date": {
+      "value": "2025-01-16",
+      "precision": "day",
+      "origin": "extracted",
+      "raw_text": "Collected: 16 Jan 2025",
+      "evidence_id": 31
+    },
+    "tags": [],
+    "expected_draft_id": 201,
+    "observations": [
+      {
+        "observation_id": 101,
+        "position": 1,
+        "disposition": "included",
+        "exclusion_reason": null,
+        "concept_id": 301,
+        "concept_code_id": null,
+        "reviewed": {
+          "label": "Fictional marker",
+          "value": {
+            "kind": "numeric",
+            "decimal": "5.00000000000000000001",
+            "comparator": "<",
+            "text": null
+          },
+          "unit_text": "1",
+          "unit_id": 401,
+          "flag_text": "H",
+          "specimen": null,
+          "property": null,
+          "method": null,
+          "platform": null,
+          "notes": null,
+          "reported_interval": {
+            "state": "parsed",
+            "text": "3–7",
+            "unit_id": 401,
+            "bounds": {
+              "lower": "3",
+              "upper": "7",
+              "lower_inclusive": true,
+              "upper_inclusive": true
+            }
+          }
+        }
+      },
+      {
+        "observation_id": 102,
+        "position": 2,
+        "disposition": "excluded",
+        "exclusion_reason": "Repeated print line confirmed in review",
+        "concept_id": 301,
+        "concept_code_id": null,
+        "reviewed": {
+          "label": "Fictional marker",
+          "value": {
+            "kind": "numeric",
+            "decimal": "5.00000000000000000001",
+            "comparator": "<",
+            "text": null
+          },
+          "unit_text": "1",
+          "unit_id": 401,
+          "flag_text": "H",
+          "specimen": null,
+          "property": null,
+          "method": null,
+          "platform": null,
+          "notes": null,
+          "reported_interval": {
+            "state": "parsed",
+            "text": "3–7",
+            "unit_id": 401,
+            "bounds": {
+              "lower": "3",
+              "upper": "7",
+              "lower_inclusive": true,
+              "upper_inclusive": true
+            }
+          }
+        }
+      },
+      {
+        "observation_id": 103,
+        "position": 3,
+        "disposition": "included",
+        "exclusion_reason": null,
+        "concept_id": null,
+        "concept_code_id": null,
+        "reviewed": {
+          "label": "Fictional unmapped marker",
+          "value": {
+            "kind": "numeric",
+            "decimal": "0",
+            "comparator": "=",
+            "text": null
+          },
+          "unit_text": "custom",
+          "unit_id": null,
+          "flag_text": null,
+          "specimen": null,
+          "property": null,
+          "method": null,
+          "platform": null,
+          "notes": null,
+          "reported_interval": {
+            "state": "absent",
+            "text": null,
+            "unit_id": null,
+            "bounds": null
+          }
+        }
+      }
+    ]
+  },
+  "draft_save_response": {
+    "id": 202,
+    "document_id": 11,
+    "revision_number": 2,
+    "run_id": 21,
+    "parent_revision_id": 201,
+    "base_revision_id": null,
+    "status": "draft",
+    "created_at": "2025-01-18T09:01:00Z",
+    "reason": "Exclude repeated print line",
+    "confirmed_at": null,
+    "confirmation_reason": null,
+    "closed_at": null,
+    "close_reason": null,
+    "title": "Synthetic report",
+    "lab": "Fictional laboratory",
+    "report_date": {
+      "value": "2025-01",
+      "precision": "month",
+      "origin": "extracted",
+      "raw_text": "Report: Jan 2025",
+      "evidence_id": 31
+    },
+    "collection_date": {
+      "value": "2025-01-16",
+      "precision": "day",
+      "origin": "extracted",
+      "raw_text": "Collected: 16 Jan 2025",
+      "evidence_id": 31
+    },
+    "tags": [],
+    "observations": [
+      {
+        "observation_id": 101,
+        "revision_observation_id": 504,
+        "position": 1,
+        "disposition": "included",
+        "exclusion_reason": null,
+        "concept_id": 301,
+        "concept_code_id": null,
+        "run_id": 21,
+        "page_id": 31,
+        "raw": {
+          "label": "Fictional marker",
+          "value_text": "5.00000000000000000001",
+          "comparator_text": "<",
+          "unit_text": "1",
+          "interval_text": "3–7",
+          "flag_text": "H",
+          "specimen_text": null,
+          "method_text": null,
+          "code_system": null,
+          "code_text": null,
+          "source_line": "Fictional marker <5.00000000000000000001 1 3–7 H",
+          "line_start": 3,
+          "line_end": 3
+        },
+        "reviewed": {
+          "label": "Fictional marker",
+          "value": {
+            "kind": "numeric",
+            "decimal": "5.00000000000000000001",
+            "comparator": "<",
+            "text": null
+          },
+          "unit_text": "1",
+          "unit_id": 401,
+          "flag_text": "H",
+          "specimen": null,
+          "property": null,
+          "method": null,
+          "platform": null,
+          "notes": null,
+          "reported_interval": {
+            "state": "parsed",
+            "text": "3–7",
+            "unit_id": 401,
+            "bounds": {
+              "lower": "3",
+              "upper": "7",
+              "lower_inclusive": true,
+              "upper_inclusive": true
+            }
+          },
+          "match": {
+            "candidate_concept_ids": [
+              301
+            ],
+            "matcher_version": "synthetic-1",
+            "reason": "compatible_alias",
+            "evidence": [
+              {
+                "kind": "curated_alias",
+                "value": "fictional marker",
+                "concept_ids": [
+                  301
+                ]
+              }
+            ]
+          }
+        },
+        "normalization": null,
+        "interpretation": null
+      },
+      {
+        "observation_id": 102,
+        "revision_observation_id": 505,
+        "position": 2,
+        "disposition": "excluded",
+        "exclusion_reason": "Repeated print line confirmed in review",
+        "concept_id": 301,
+        "concept_code_id": null,
+        "run_id": 21,
+        "page_id": 31,
+        "raw": {
+          "label": "Fictional marker",
+          "value_text": "5.00000000000000000001",
+          "comparator_text": "<",
+          "unit_text": "1",
+          "interval_text": "3–7",
+          "flag_text": "H",
+          "specimen_text": null,
+          "method_text": null,
+          "code_system": null,
+          "code_text": null,
+          "source_line": "Fictional marker <5.00000000000000000001 1 3–7 H",
+          "line_start": 4,
+          "line_end": 4
+        },
+        "reviewed": {
+          "label": "Fictional marker",
+          "value": {
+            "kind": "numeric",
+            "decimal": "5.00000000000000000001",
+            "comparator": "<",
+            "text": null
+          },
+          "unit_text": "1",
+          "unit_id": 401,
+          "flag_text": "H",
+          "specimen": null,
+          "property": null,
+          "method": null,
+          "platform": null,
+          "notes": null,
+          "reported_interval": {
+            "state": "parsed",
+            "text": "3–7",
+            "unit_id": 401,
+            "bounds": {
+              "lower": "3",
+              "upper": "7",
+              "lower_inclusive": true,
+              "upper_inclusive": true
+            }
+          },
+          "match": {
+            "candidate_concept_ids": [
+              301
+            ],
+            "matcher_version": "synthetic-1",
+            "reason": "compatible_alias",
+            "evidence": [
+              {
+                "kind": "curated_alias",
+                "value": "fictional marker",
+                "concept_ids": [
+                  301
+                ]
+              }
+            ]
+          }
+        },
+        "normalization": null,
+        "interpretation": null
+      },
+      {
+        "observation_id": 103,
+        "revision_observation_id": 506,
+        "position": 3,
+        "disposition": "included",
+        "exclusion_reason": null,
+        "concept_id": null,
+        "concept_code_id": null,
+        "run_id": 21,
+        "page_id": 31,
+        "raw": {
+          "label": "Fictional unmapped marker",
+          "value_text": "0",
+          "comparator_text": null,
+          "unit_text": "custom",
+          "interval_text": null,
+          "flag_text": null,
+          "specimen_text": null,
+          "method_text": null,
+          "code_system": null,
+          "code_text": null,
+          "source_line": "Fictional unmapped marker 0 custom",
+          "line_start": 5,
+          "line_end": 5
+        },
+        "reviewed": {
+          "label": "Fictional unmapped marker",
+          "value": {
+            "kind": "numeric",
+            "decimal": "0",
+            "comparator": "=",
+            "text": null
+          },
+          "unit_text": "custom",
+          "unit_id": null,
+          "flag_text": null,
+          "specimen": null,
+          "property": null,
+          "method": null,
+          "platform": null,
+          "notes": null,
+          "reported_interval": {
+            "state": "absent",
+            "text": null,
+            "unit_id": null,
+            "bounds": null
+          },
+          "match": {
+            "candidate_concept_ids": [],
+            "matcher_version": "synthetic-1",
+            "reason": "no_match",
+            "evidence": []
+          }
+        },
+        "normalization": null,
+        "interpretation": null
+      }
+    ]
+  },
+  "confirm_request": {
+    "expected_draft_id": 202,
+    "expected_active_revision_id": null,
+    "reason": "Reviewed source lines and units"
+  },
+  "confirm_response": {
+    "id": 202,
+    "document_id": 11,
+    "revision_number": 2,
+    "run_id": 21,
+    "parent_revision_id": 201,
+    "base_revision_id": null,
+    "status": "confirmed",
+    "created_at": "2025-01-18T09:01:00Z",
+    "reason": "Exclude repeated print line",
+    "confirmed_at": "2025-01-18T09:02:00Z",
+    "confirmation_reason": "Reviewed source lines and units",
+    "closed_at": null,
+    "close_reason": null,
+    "title": "Synthetic report",
+    "lab": "Fictional laboratory",
+    "report_date": {
+      "value": "2025-01",
+      "precision": "month",
+      "origin": "extracted",
+      "raw_text": "Report: Jan 2025",
+      "evidence_id": 31
+    },
+    "collection_date": {
+      "value": "2025-01-16",
+      "precision": "day",
+      "origin": "extracted",
+      "raw_text": "Collected: 16 Jan 2025",
+      "evidence_id": 31
+    },
+    "tags": [],
+    "observations": [
+      {
+        "observation_id": 101,
+        "revision_observation_id": 504,
+        "position": 1,
+        "disposition": "included",
+        "exclusion_reason": null,
+        "concept_id": 301,
+        "concept_code_id": null,
+        "run_id": 21,
+        "page_id": 31,
+        "raw": {
+          "label": "Fictional marker",
+          "value_text": "5.00000000000000000001",
+          "comparator_text": "<",
+          "unit_text": "1",
+          "interval_text": "3–7",
+          "flag_text": "H",
+          "specimen_text": null,
+          "method_text": null,
+          "code_system": null,
+          "code_text": null,
+          "source_line": "Fictional marker <5.00000000000000000001 1 3–7 H",
+          "line_start": 3,
+          "line_end": 3
+        },
+        "reviewed": {
+          "label": "Fictional marker",
+          "value": {
+            "kind": "numeric",
+            "decimal": "5.00000000000000000001",
+            "comparator": "<",
+            "text": null
+          },
+          "unit_text": "1",
+          "unit_id": 401,
+          "flag_text": "H",
+          "specimen": null,
+          "property": null,
+          "method": null,
+          "platform": null,
+          "notes": null,
+          "reported_interval": {
+            "state": "parsed",
+            "text": "3–7",
+            "unit_id": 401,
+            "bounds": {
+              "lower": "3",
+              "upper": "7",
+              "lower_inclusive": true,
+              "upper_inclusive": true
+            }
+          },
+          "match": {
+            "candidate_concept_ids": [
+              301
+            ],
+            "matcher_version": "synthetic-1",
+            "reason": "compatible_alias",
+            "evidence": [
+              {
+                "kind": "curated_alias",
+                "value": "fictional marker",
+                "concept_ids": [
+                  301
+                ]
+              }
+            ]
+          }
+        },
+        "normalization": {
+          "state": "exact",
+          "reason": null,
+          "value": {
+            "kind": "numeric",
+            "decimal": "5.00000000000000000001",
+            "comparator": "<",
+            "text": null
+          },
+          "unit_id": 401,
+          "reported_bounds": {
+            "lower": "3",
+            "upper": "7",
+            "lower_inclusive": true,
+            "upper_inclusive": true
+          },
+          "rule_snapshot": null
+        },
+        "interpretation": {
+          "status": "indeterminate",
+          "reason": "censored_overlap",
+          "interpreted_at": "2025-01-18T09:02:00Z",
+          "engine_version": "synthetic-1",
+          "collection_context": {
+            "collection_day": "2025-01-16",
+            "lab": "Fictional laboratory",
+            "specimen": null,
+            "property": null,
+            "method": null,
+            "platform": null,
+            "age_days": null,
+            "physiology": null,
+            "pregnancy": null,
+            "population": null
+          },
+          "applied_interval": {
+            "origin": "reported",
+            "kind": "laboratory_reference",
+            "unit_id": 401,
+            "ucum_code": "1",
+            "bounds": {
+              "lower": "3",
+              "upper": "7",
+              "lower_inclusive": true,
+              "upper_inclusive": true
+            },
+            "original_text": "3–7",
+            "original_bounds": {
+              "lower": "3",
+              "upper": "7",
+              "lower_inclusive": true,
+              "upper_inclusive": true
+            },
+            "original_ucum_code": "1",
+            "reference_interval_id": null,
+            "key": null,
+            "version": null,
+            "provenance": null,
+            "context": {
+              "collection_day": "2025-01-16",
+              "lab": "Fictional laboratory",
+              "specimen": null,
+              "property": null,
+              "method": null,
+              "platform": null,
+              "age_days": null,
+              "physiology": null,
+              "pregnancy": null,
+              "population": null
+            },
+            "rule_snapshot": null
+          }
+        }
+      },
+      {
+        "observation_id": 102,
+        "revision_observation_id": 505,
+        "position": 2,
+        "disposition": "excluded",
+        "exclusion_reason": "Repeated print line confirmed in review",
+        "concept_id": 301,
+        "concept_code_id": null,
+        "run_id": 21,
+        "page_id": 31,
+        "raw": {
+          "label": "Fictional marker",
+          "value_text": "5.00000000000000000001",
+          "comparator_text": "<",
+          "unit_text": "1",
+          "interval_text": "3–7",
+          "flag_text": "H",
+          "specimen_text": null,
+          "method_text": null,
+          "code_system": null,
+          "code_text": null,
+          "source_line": "Fictional marker <5.00000000000000000001 1 3–7 H",
+          "line_start": 4,
+          "line_end": 4
+        },
+        "reviewed": {
+          "label": "Fictional marker",
+          "value": {
+            "kind": "numeric",
+            "decimal": "5.00000000000000000001",
+            "comparator": "<",
+            "text": null
+          },
+          "unit_text": "1",
+          "unit_id": 401,
+          "flag_text": "H",
+          "specimen": null,
+          "property": null,
+          "method": null,
+          "platform": null,
+          "notes": null,
+          "reported_interval": {
+            "state": "parsed",
+            "text": "3–7",
+            "unit_id": 401,
+            "bounds": {
+              "lower": "3",
+              "upper": "7",
+              "lower_inclusive": true,
+              "upper_inclusive": true
+            }
+          },
+          "match": {
+            "candidate_concept_ids": [
+              301
+            ],
+            "matcher_version": "synthetic-1",
+            "reason": "compatible_alias",
+            "evidence": [
+              {
+                "kind": "curated_alias",
+                "value": "fictional marker",
+                "concept_ids": [
+                  301
+                ]
+              }
+            ]
+          }
+        },
+        "normalization": null,
+        "interpretation": null
+      },
+      {
+        "observation_id": 103,
+        "revision_observation_id": 506,
+        "position": 3,
+        "disposition": "included",
+        "exclusion_reason": null,
+        "concept_id": null,
+        "concept_code_id": null,
+        "run_id": 21,
+        "page_id": 31,
+        "raw": {
+          "label": "Fictional unmapped marker",
+          "value_text": "0",
+          "comparator_text": null,
+          "unit_text": "custom",
+          "interval_text": null,
+          "flag_text": null,
+          "specimen_text": null,
+          "method_text": null,
+          "code_system": null,
+          "code_text": null,
+          "source_line": "Fictional unmapped marker 0 custom",
+          "line_start": 5,
+          "line_end": 5
+        },
+        "reviewed": {
+          "label": "Fictional unmapped marker",
+          "value": {
+            "kind": "numeric",
+            "decimal": "0",
+            "comparator": "=",
+            "text": null
+          },
+          "unit_text": "custom",
+          "unit_id": null,
+          "flag_text": null,
+          "specimen": null,
+          "property": null,
+          "method": null,
+          "platform": null,
+          "notes": null,
+          "reported_interval": {
+            "state": "absent",
+            "text": null,
+            "unit_id": null,
+            "bounds": null
+          },
+          "match": {
+            "candidate_concept_ids": [],
+            "matcher_version": "synthetic-1",
+            "reason": "no_match",
+            "evidence": []
+          }
+        },
+        "normalization": {
+          "state": "unsupported",
+          "reason": "unit_unknown",
+          "value": null,
+          "unit_id": null,
+          "reported_bounds": null,
+          "rule_snapshot": null
+        },
+        "interpretation": {
+          "status": "unknown",
+          "reason": "unmapped_concept",
+          "applied_interval": null,
+          "collection_context": {
+            "collection_day": "2025-01-16",
+            "lab": "Fictional laboratory",
+            "specimen": null,
+            "property": null,
+            "method": null,
+            "platform": null,
+            "age_days": null,
+            "physiology": null,
+            "pregnancy": null,
+            "population": null
+          },
+          "interpreted_at": "2025-01-18T09:02:00Z",
+          "engine_version": "synthetic-1"
+        }
+      }
+    ]
+  },
+  "concept_observations_response": [
+    {
+      "report_id": 11,
+      "revision_id": 202,
+      "collection_date": {
+        "value": "2025-01-16",
+        "precision": "day",
+        "origin": "extracted",
+        "raw_text": "Collected: 16 Jan 2025",
+        "evidence_id": 31
+      },
+      "observation": {
+        "observation_id": 101,
+        "revision_observation_id": 504,
+        "position": 1,
+        "disposition": "included",
+        "exclusion_reason": null,
+        "concept_id": 301,
+        "concept_code_id": null,
+        "run_id": 21,
+        "page_id": 31,
+        "raw": {
+          "label": "Fictional marker",
+          "value_text": "5.00000000000000000001",
+          "comparator_text": "<",
+          "unit_text": "1",
+          "interval_text": "3–7",
+          "flag_text": "H",
+          "specimen_text": null,
+          "method_text": null,
+          "code_system": null,
+          "code_text": null,
+          "source_line": "Fictional marker <5.00000000000000000001 1 3–7 H",
+          "line_start": 3,
+          "line_end": 3
+        },
+        "reviewed": {
+          "label": "Fictional marker",
+          "value": {
+            "kind": "numeric",
+            "decimal": "5.00000000000000000001",
+            "comparator": "<",
+            "text": null
+          },
+          "unit_text": "1",
+          "unit_id": 401,
+          "flag_text": "H",
+          "specimen": null,
+          "property": null,
+          "method": null,
+          "platform": null,
+          "notes": null,
+          "reported_interval": {
+            "state": "parsed",
+            "text": "3–7",
+            "unit_id": 401,
+            "bounds": {
+              "lower": "3",
+              "upper": "7",
+              "lower_inclusive": true,
+              "upper_inclusive": true
+            }
+          },
+          "match": {
+            "candidate_concept_ids": [
+              301
+            ],
+            "matcher_version": "synthetic-1",
+            "reason": "compatible_alias",
+            "evidence": [
+              {
+                "kind": "curated_alias",
+                "value": "fictional marker",
+                "concept_ids": [
+                  301
+                ]
+              }
+            ]
+          }
+        },
+        "normalization": {
+          "state": "exact",
+          "reason": null,
+          "value": {
+            "kind": "numeric",
+            "decimal": "5.00000000000000000001",
+            "comparator": "<",
+            "text": null
+          },
+          "unit_id": 401,
+          "reported_bounds": {
+            "lower": "3",
+            "upper": "7",
+            "lower_inclusive": true,
+            "upper_inclusive": true
+          },
+          "rule_snapshot": null
+        },
+        "interpretation": {
+          "status": "indeterminate",
+          "reason": "censored_overlap",
+          "interpreted_at": "2025-01-18T09:02:00Z",
+          "engine_version": "synthetic-1",
+          "collection_context": {
+            "collection_day": "2025-01-16",
+            "lab": "Fictional laboratory",
+            "specimen": null,
+            "property": null,
+            "method": null,
+            "platform": null,
+            "age_days": null,
+            "physiology": null,
+            "pregnancy": null,
+            "population": null
+          },
+          "applied_interval": {
+            "origin": "reported",
+            "kind": "laboratory_reference",
+            "unit_id": 401,
+            "ucum_code": "1",
+            "bounds": {
+              "lower": "3",
+              "upper": "7",
+              "lower_inclusive": true,
+              "upper_inclusive": true
+            },
+            "original_text": "3–7",
+            "original_bounds": {
+              "lower": "3",
+              "upper": "7",
+              "lower_inclusive": true,
+              "upper_inclusive": true
+            },
+            "original_ucum_code": "1",
+            "reference_interval_id": null,
+            "key": null,
+            "version": null,
+            "provenance": null,
+            "context": {
+              "collection_day": "2025-01-16",
+              "lab": "Fictional laboratory",
+              "specimen": null,
+              "property": null,
+              "method": null,
+              "platform": null,
+              "age_days": null,
+              "physiology": null,
+              "pregnancy": null,
+              "population": null
+            },
+            "rule_snapshot": null
+          }
+        }
+      }
+    }
+  ],
+  "export_response": {
+    "schema_version": 2,
+    "reports": [
+      {
+        "report": {
+          "id": 11,
+          "kind": "file",
+          "original_filename": "synthetic-report.pdf",
+          "uploaded_at": "2025-01-18T09:00:00Z",
+          "active_revision_id": 202,
+          "draft_revision_id": null,
+          "latest_run": null
+        },
+        "revision": {
+          "id": 202,
+          "document_id": 11,
+          "revision_number": 2,
+          "run_id": 21,
+          "parent_revision_id": 201,
+          "base_revision_id": null,
+          "status": "confirmed",
+          "created_at": "2025-01-18T09:01:00Z",
+          "reason": "Exclude repeated print line",
+          "confirmed_at": "2025-01-18T09:02:00Z",
+          "confirmation_reason": "Reviewed source lines and units",
+          "closed_at": null,
+          "close_reason": null,
+          "title": "Synthetic report",
+          "lab": "Fictional laboratory",
+          "report_date": {
+            "value": "2025-01",
+            "precision": "month",
+            "origin": "extracted",
+            "raw_text": "Report: Jan 2025",
+            "evidence_id": 31
+          },
+          "collection_date": {
+            "value": "2025-01-16",
+            "precision": "day",
+            "origin": "extracted",
+            "raw_text": "Collected: 16 Jan 2025",
+            "evidence_id": 31
+          },
+          "tags": [],
+          "observations": [
+            {
+              "observation_id": 101,
+              "revision_observation_id": 504,
+              "position": 1,
+              "disposition": "included",
+              "exclusion_reason": null,
+              "concept_id": 301,
+              "concept_code_id": null,
+              "run_id": 21,
+              "page_id": 31,
+              "raw": {
+                "label": "Fictional marker",
+                "value_text": "5.00000000000000000001",
+                "comparator_text": "<",
+                "unit_text": "1",
+                "interval_text": "3–7",
+                "flag_text": "H",
+                "specimen_text": null,
+                "method_text": null,
+                "code_system": null,
+                "code_text": null,
+                "source_line": "Fictional marker <5.00000000000000000001 1 3–7 H",
+                "line_start": 3,
+                "line_end": 3
+              },
+              "reviewed": {
+                "label": "Fictional marker",
+                "value": {
+                  "kind": "numeric",
+                  "decimal": "5.00000000000000000001",
+                  "comparator": "<",
+                  "text": null
+                },
+                "unit_text": "1",
+                "unit_id": 401,
+                "flag_text": "H",
+                "specimen": null,
+                "property": null,
+                "method": null,
+                "platform": null,
+                "notes": null,
+                "reported_interval": {
+                  "state": "parsed",
+                  "text": "3–7",
+                  "unit_id": 401,
+                  "bounds": {
+                    "lower": "3",
+                    "upper": "7",
+                    "lower_inclusive": true,
+                    "upper_inclusive": true
+                  }
+                },
+                "match": {
+                  "candidate_concept_ids": [
+                    301
+                  ],
+                  "matcher_version": "synthetic-1",
+                  "reason": "compatible_alias",
+                  "evidence": [
+                    {
+                      "kind": "curated_alias",
+                      "value": "fictional marker",
+                      "concept_ids": [
+                        301
+                      ]
+                    }
+                  ]
+                }
+              },
+              "normalization": {
+                "state": "exact",
+                "reason": null,
+                "value": {
+                  "kind": "numeric",
+                  "decimal": "5.00000000000000000001",
+                  "comparator": "<",
+                  "text": null
+                },
+                "unit_id": 401,
+                "reported_bounds": {
+                  "lower": "3",
+                  "upper": "7",
+                  "lower_inclusive": true,
+                  "upper_inclusive": true
+                },
+                "rule_snapshot": null
+              },
+              "interpretation": {
+                "status": "indeterminate",
+                "reason": "censored_overlap",
+                "interpreted_at": "2025-01-18T09:02:00Z",
+                "engine_version": "synthetic-1",
+                "collection_context": {
+                  "collection_day": "2025-01-16",
+                  "lab": "Fictional laboratory",
+                  "specimen": null,
+                  "property": null,
+                  "method": null,
+                  "platform": null,
+                  "age_days": null,
+                  "physiology": null,
+                  "pregnancy": null,
+                  "population": null
+                },
+                "applied_interval": {
+                  "origin": "reported",
+                  "kind": "laboratory_reference",
+                  "unit_id": 401,
+                  "ucum_code": "1",
+                  "bounds": {
+                    "lower": "3",
+                    "upper": "7",
+                    "lower_inclusive": true,
+                    "upper_inclusive": true
+                  },
+                  "original_text": "3–7",
+                  "original_bounds": {
+                    "lower": "3",
+                    "upper": "7",
+                    "lower_inclusive": true,
+                    "upper_inclusive": true
+                  },
+                  "original_ucum_code": "1",
+                  "reference_interval_id": null,
+                  "key": null,
+                  "version": null,
+                  "provenance": null,
+                  "context": {
+                    "collection_day": "2025-01-16",
+                    "lab": "Fictional laboratory",
+                    "specimen": null,
+                    "property": null,
+                    "method": null,
+                    "platform": null,
+                    "age_days": null,
+                    "physiology": null,
+                    "pregnancy": null,
+                    "population": null
+                  },
+                  "rule_snapshot": null
+                }
+              }
+            },
+            {
+              "observation_id": 103,
+              "revision_observation_id": 506,
+              "position": 3,
+              "disposition": "included",
+              "exclusion_reason": null,
+              "concept_id": null,
+              "concept_code_id": null,
+              "run_id": 21,
+              "page_id": 31,
+              "raw": {
+                "label": "Fictional unmapped marker",
+                "value_text": "0",
+                "comparator_text": null,
+                "unit_text": "custom",
+                "interval_text": null,
+                "flag_text": null,
+                "specimen_text": null,
+                "method_text": null,
+                "code_system": null,
+                "code_text": null,
+                "source_line": "Fictional unmapped marker 0 custom",
+                "line_start": 5,
+                "line_end": 5
+              },
+              "reviewed": {
+                "label": "Fictional unmapped marker",
+                "value": {
+                  "kind": "numeric",
+                  "decimal": "0",
+                  "comparator": "=",
+                  "text": null
+                },
+                "unit_text": "custom",
+                "unit_id": null,
+                "flag_text": null,
+                "specimen": null,
+                "property": null,
+                "method": null,
+                "platform": null,
+                "notes": null,
+                "reported_interval": {
+                  "state": "absent",
+                  "text": null,
+                  "unit_id": null,
+                  "bounds": null
+                },
+                "match": {
+                  "candidate_concept_ids": [],
+                  "matcher_version": "synthetic-1",
+                  "reason": "no_match",
+                  "evidence": []
+                }
+              },
+              "normalization": {
+                "state": "unsupported",
+                "reason": "unit_unknown",
+                "value": null,
+                "unit_id": null,
+                "reported_bounds": null,
+                "rule_snapshot": null
+              },
+              "interpretation": {
+                "status": "unknown",
+                "reason": "unmapped_concept",
+                "applied_interval": null,
+                "collection_context": {
+                  "collection_day": "2025-01-16",
+                  "lab": "Fictional laboratory",
+                  "specimen": null,
+                  "property": null,
+                  "method": null,
+                  "platform": null,
+                  "age_days": null,
+                  "physiology": null,
+                  "pregnancy": null,
+                  "population": null
+                },
+                "interpreted_at": "2025-01-18T09:02:00Z",
+                "engine_version": "synthetic-1"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "stale_draft_error": {
+    "error": {
+      "code": "stale_draft",
+      "message": "The draft has changed.",
+      "fields": []
+    }
+  }
+}

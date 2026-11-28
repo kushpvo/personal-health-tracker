@@ -255,7 +255,7 @@ def test_submit_review(client, test_db, create_user, auth_headers):
     assert result.human_matched is True
     assert result.is_flagged_unknown is False
     assert result.biomarker_id == glucose.id
-    assert unknown.resolved_biomarker_id == glucose.id
+    assert unknown.resolved_biomarker_id is None
 
 
 def test_submit_review_triggers_unit_conversion(
@@ -318,7 +318,7 @@ def test_submit_review_triggers_unit_conversion(
     assert abs(result.value - 5.6) < 0.01
 
 
-def test_change_default_unit_success(client, test_db, create_user, auth_headers):
+def test_change_default_unit_is_disabled(client, test_db, create_user, auth_headers):
     load_biomarkers(test_db)
     from app.db.models import Biomarker, Report, ReportResult
     from datetime import datetime, timezone, timezone
@@ -358,17 +358,11 @@ def test_change_default_unit_success(client, test_db, create_user, auth_headers)
         json={"unit": "mg/dL"},
         headers=auth_headers(user),
     )
-    assert resp.status_code == 200
-    data = resp.json()
-    assert data["default_unit"] == "mg/dL"
-
+    assert resp.status_code == 403
     test_db.refresh(chol)
-    # Biomarker definition is updated; stored results are left as-is
-    # (API converts on-the-fly when serving data)
     assert result.unit == "mmol/L"
     assert abs(result.value - 5.0) < 0.01
-    assert chol.default_unit == "mg/dL"
-    assert chol.optimal_min is not None and chol.optimal_min > 10  # was ~3.85 mmol/L
+    assert chol.default_unit == "mmol/L"
 
 
 def test_change_default_unit_invalid_unit(client, test_db, create_user, auth_headers):
@@ -384,7 +378,7 @@ def test_change_default_unit_invalid_unit(client, test_db, create_user, auth_hea
         json={"unit": "kg/m2"},
         headers=auth_headers(user),
     )
-    assert resp.status_code == 400
+    assert resp.status_code == 403
 
 
 def test_change_default_unit_not_found(client, create_user, auth_headers):
@@ -394,11 +388,11 @@ def test_change_default_unit_not_found(client, create_user, auth_headers):
         json={"unit": "mmol/L"},
         headers=auth_headers(user),
     )
-    assert resp.status_code == 404
+    assert resp.status_code == 403
 
 
 def test_change_default_unit_noop(client, test_db, create_user, auth_headers):
-    """Same unit returns 200 with no DB changes."""
+    """All shared unit changes are disabled, including no-op requests."""
     load_biomarkers(test_db)
     from app.db.models import Biomarker
 
@@ -412,7 +406,7 @@ def test_change_default_unit_noop(client, test_db, create_user, auth_headers):
         json={"unit": chol.default_unit},
         headers=auth_headers(user),
     )
-    assert resp.status_code == 200
+    assert resp.status_code == 403
     test_db.refresh(chol)
     assert chol.optimal_min == original_min
 
@@ -464,6 +458,13 @@ def test_admin_can_manage_users(client, create_user, auth_headers):
     )
     assert update_response.status_code == 200
     assert update_response.json()["is_active"] is False
+
+    reactivate_response = client.patch(
+        f"/api/admin/users/{created_user['id']}",
+        json={"is_active": True},
+        headers=headers,
+    )
+    assert reactivate_response.status_code == 200
 
     impersonate_response = client.post(
         f"/api/admin/impersonate/{created_user['id']}",
@@ -555,8 +556,9 @@ def test_list_and_resolve_unknowns(client, test_db, create_user, auth_headers):
     resp2 = client.get("/api/unknowns", headers=auth_headers(user))
     assert resp2.json() == []
 
-    test_db.refresh(glucose)
-    assert "gluc" in [a.lower() for a in (glucose.aliases or [])]
+    resolved = test_db.query(ReportResult).filter_by(report_id=report.id).one()
+    assert resolved.biomarker_id == glucose.id
+    assert resolved.human_matched is True
 
 
 def test_refresh_token_flow(client, test_db):
@@ -594,7 +596,7 @@ def test_logout_revokes_refresh_token(client, test_db):
     assert refresh_resp.status_code == 401
 
 
-def test_reprocess_report_resets_status(client, test_db, create_user, auth_headers):
+def test_reprocess_report_preserves_status_while_disabled(client, test_db, create_user, auth_headers):
     from app.db.models import Report
     from datetime import datetime, timezone
     from unittest.mock import patch
@@ -622,11 +624,9 @@ def test_reprocess_report_resets_status(client, test_db, create_user, auth_heade
             headers=auth_headers(user),
         )
 
-    assert resp.status_code == 202
-    assert resp.json()["status"] == "pending"
-
+    assert resp.status_code == 409
     test_db.refresh(report)
-    assert report.status == "pending"
+    assert report.status == "failed"
 
     os.unlink(tmp_path)
 

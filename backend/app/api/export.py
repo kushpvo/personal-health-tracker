@@ -18,7 +18,7 @@ from app.core.auth import get_current_user, get_effective_user_id
 from app.db.database import get_db
 from app.db.models import Biomarker, Report, ReportResult, SupplementLog, User
 from app.schemas.schemas import CustomExportInput
-from app.services.unit_converter import convert_to_default_unit, pick_best_result
+from app.services.unit_converter import legacy_zone, convert_to_default_unit, pick_best_result
 
 router = APIRouter(prefix="/api/export", tags=["export"])
 
@@ -27,16 +27,6 @@ ZONE_COLORS = {
     "sufficient": colors.HexColor("#06b6d4"),
     "out_of_range": colors.HexColor("#f97316"),
 }
-
-
-def _compute_zone(value: float, b: Biomarker) -> str:
-    if b.optimal_min is not None and b.optimal_max is not None:
-        if b.optimal_min <= value <= b.optimal_max:
-            return "optimal"
-    if b.sufficient_min is not None and b.sufficient_max is not None:
-        if b.sufficient_min <= value <= b.sufficient_max:
-            return "sufficient"
-    return "out_of_range"
 
 
 @router.get("/pdf")
@@ -80,7 +70,7 @@ def export_pdf(
 
         latest = deduped[0]
         nv, nu = convert_to_default_unit(latest.value, latest.unit, b)
-        zone = _compute_zone(nv, b)
+        zone = legacy_zone(nv, nu, b)
         rows.append((
             b.name,
             b.category or "—",
@@ -344,17 +334,20 @@ def export_custom_pdf(
             nv, nu = convert_to_default_unit(r.value, r.unit, b)
             normalized.append((nv, nu, r.report))
 
-        values = [nv for nv, nu, report in normalized]
+        chartable = [(value, report) for value, unit, report in normalized
+                     if report and report.sample_date and unit == b.default_unit]
+        values = [value for value, _ in chartable]
         date_labels = [
-            report.sample_date.strftime("%d %b %Y") if report and report.sample_date else ""
-            for nv, nu, report in normalized
+            report.sample_date.strftime("%d %b %Y") for _, report in chartable
         ]
 
-        chart = _build_biomarker_chart(b, values, date_labels, drawing_width=220, drawing_height=120)
+        chart = None
+        if values and len(chartable) == len(normalized):
+            chart = _build_biomarker_chart(b, values, date_labels, drawing_width=220, drawing_height=120)
 
         history_data = [["Date", "Value", "Unit", "Zone"]]
         for nv, nu, report in reversed(normalized):
-            zone = _compute_zone(nv, b)
+            zone = legacy_zone(nv, nu, b)
             history_data.append([
                 report.sample_date.strftime("%d %b %Y") if report and report.sample_date else "—",
                 f"{nv:.3f}",
@@ -382,7 +375,7 @@ def export_custom_pdf(
             ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
         ]))
         for i, (nv, nu, report) in enumerate(reversed(normalized), start=1):
-            zone = _compute_zone(nv, b)
+            zone = legacy_zone(nv, nu, b)
             c = ZONE_COLORS.get(zone, colors.gray)
             history_table.setStyle(TableStyle([("TEXTCOLOR", (3, i), (3, i), c)]))
 
@@ -391,7 +384,8 @@ def export_custom_pdf(
         ]
         if range_text:
             section_flowables.append(Paragraph(f"<font size='8'>{range_text}</font>", styles["Normal"]))
-        section_flowables.append(chart)
+        if chart is not None:
+            section_flowables.append(chart)
         section_flowables.append(Spacer(1, 0.1 * cm))
         section_flowables.append(history_table)
 

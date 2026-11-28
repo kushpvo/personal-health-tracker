@@ -85,6 +85,8 @@ def impersonate(
     target = db.query(User).filter(User.id == user_id).first()
     if not target:
         raise HTTPException(status_code=404, detail="User not found")
+    if not target.is_active:
+        raise HTTPException(status_code=400, detail="Cannot impersonate an inactive user")
     if target.id == admin.id:
         raise HTTPException(status_code=400, detail="Cannot impersonate yourself")
     token = create_access_token(
