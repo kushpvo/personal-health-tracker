@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/kushpvo/personal-health-tracker/compare/v1.3.3...v1.4.0) (2026-11-29)
+
+
+### Features
+
+* Harden tracker and stage the v2 lab workflow ([#33](https://github.com/kushpvo/personal-health-tracker/issues/33)) ([be94936](https://github.com/kushpvo/personal-health-tracker/commit/be9493690a8496ab07b49861ee0b6a6ab18c7fad))
+
 ## [1.3.3](https://github.com/kushpvo/personal-health-tracker/compare/v1.3.2...v1.3.3) (2026-05-07)
 
 
