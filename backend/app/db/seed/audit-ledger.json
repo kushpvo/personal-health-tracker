@@ -1,0 +1,1052 @@
+{
+  "schema_version": 1,
+  "baseline": {
+    "source_path": "backend/app/db/seed/biomarkers.json",
+    "source_commit": "6ea17fa",
+    "key_assignment": "Keys were assigned once by one-based source row in the baseline.",
+    "fingerprint": "SHA-256 of the UTF-8 JSON row with sorted object keys and compact separators",
+    "file_sha256": "e7bb2a6fca49a7b186c99cfce0cba9211ad3814e3ee4836285d15fabc2d97020"
+  },
+  "entries": [
+    {
+      "legacy_key": "legacy-001",
+      "legacy_name": "Total Cholesterol",
+      "row_sha256": "277d6eb417b962a285e418562fe2670bc52b9e2709902e5511f6478e5ec15d08",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-002",
+      "legacy_name": "LDL Cholesterol",
+      "row_sha256": "ea679b48c6acf05601666d638e60f80fb472e64751b32b62c8933b365ef10a20",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-003",
+      "legacy_name": "HDL Cholesterol",
+      "row_sha256": "9624ff8bf376d25c4bd27a8a57889146792b231774d1c0e5f2d804e57d3cd53b",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-004",
+      "legacy_name": "Triglycerides",
+      "row_sha256": "5ea80d47c20ac8482f15cee661f75bf0cab7c7ffd676d6fae6fa0524a16da820",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-005",
+      "legacy_name": "Glucose",
+      "row_sha256": "671228b55174a0fcc76a2dee48dc567d4dc8edc8efc1c50e43c3e877745734e4",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-006",
+      "legacy_name": "HbA1c",
+      "row_sha256": "5a8263eb224f85b30e86bc383f5a761339f9f2345181d8da547951d803158993",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-007",
+      "legacy_name": "TSH",
+      "row_sha256": "6f9d6c94fec7bcf43a9c7ea42aa1841229822763038366017f9f27c599f69333",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-008",
+      "legacy_name": "Free T4",
+      "row_sha256": "11097761fb73fb97ff6e6fc87e68dedf3eb7c3372a82bcc25e7c28d9c5c83fc2",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-009",
+      "legacy_name": "Vitamin D",
+      "row_sha256": "632bbc67078d2e67b287f63bcf97471d8ad93bd5a16b239e7e7588b1dcebec64",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-010",
+      "legacy_name": "Vitamin B12",
+      "row_sha256": "8ebf84230daeb2eff2596acf4766f12f958479f8e9bfcb3d63739871a3ef5dca",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-011",
+      "legacy_name": "Ferritin",
+      "row_sha256": "d679b7ea07fdcdc847bf25916a3a9b2e5278fa897cd418190e1b18d7e4422b52",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-012",
+      "legacy_name": "WBC",
+      "row_sha256": "ff95396bad328b9b52fe8380be71f70292c05380f8c29ecd76a7f13eb9d0679b",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-013",
+      "legacy_name": "Hemoglobin",
+      "row_sha256": "b4823c9de2d2b948652a93cd3c0ada70b1569f4bbb045445b8e5d8eb9e9633ad",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-014",
+      "legacy_name": "Creatinine",
+      "row_sha256": "05e1c6a9ed5f5fc786751538a893c080c8409e6881979976728158f60a3669d6",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-015",
+      "legacy_name": "eGFR",
+      "row_sha256": "00d440deaf32cadcb8a34a6a3bb7e6435db1aa03e22307db4c1951847a4fdaea",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-016",
+      "legacy_name": "ALT",
+      "row_sha256": "91bce155f7f5c986cdbe2c29c93a0641979fd16e021139e3dea843d0b38bd7e3",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-017",
+      "legacy_name": "AST",
+      "row_sha256": "b1554f6af0f0ae0b13435c3c5c8218e6a2f3992767a759c2b97764157881726a",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-018",
+      "legacy_name": "CRP",
+      "row_sha256": "8ec4ce763f05f826d8a598d7f4602756e0b68816d9f69b518f0e2c164e05bb90",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-019",
+      "legacy_name": "Homocysteine",
+      "row_sha256": "8cdcc8244f327db4482eb082b721fbe684f4bd8c2c20867484b2dfbe113142ab",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-020",
+      "legacy_name": "Haematocrit",
+      "row_sha256": "c3d9a55da52f7844077405fb2a41a3ccedf16b15c855680bd4fe172ba2cba088",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-021",
+      "legacy_name": "RBC",
+      "row_sha256": "26269b43d26cf4277db10b9759d3f434646543f8eefc22e096794c3425231636",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-022",
+      "legacy_name": "MCV",
+      "row_sha256": "a7bedc97b62220368ec631b02ff05e33e73e6d02044b09a2cc91f30512454db4",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-023",
+      "legacy_name": "MCH",
+      "row_sha256": "7b7f35c015ea52f7f865373113611c1c122aa990a1eedb3060a239f0f0573a49",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-024",
+      "legacy_name": "MCHC",
+      "row_sha256": "3a8ace75165f1d687b074f480a0121ece73cad3f9310f04e186764bb37620e65",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-025",
+      "legacy_name": "RDW",
+      "row_sha256": "29f7e34b27fbfb7b0a137918044660c90c5870ef5b3f392fa62cc2ab49c9a849",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-026",
+      "legacy_name": "Platelets",
+      "row_sha256": "5ae00cd9dc13b07c7dafd4758833c40696ec3a929394b631b83a2740d9e8c6e1",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-027",
+      "legacy_name": "MPV",
+      "row_sha256": "4ad428997de018050a7d2e7e40ed835f1ac2ec6b50622b38a68cfca1020a828a",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-028",
+      "legacy_name": "Neutrophils",
+      "row_sha256": "a404d1864455710d263dad7392043b79b5f89fb9558295173a8b9d31fc322998",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-029",
+      "legacy_name": "Lymphocytes",
+      "row_sha256": "1ec24c723da71fa8ae8518d80018f19f488c4fd99f43f5a6760cdd34f5e95670",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-030",
+      "legacy_name": "Monocytes",
+      "row_sha256": "810c9ca76328f9c668311bf5338c679d99c3dd76abcb4d8a279fa2887363891b",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-031",
+      "legacy_name": "Eosinophils",
+      "row_sha256": "092955aa93f478583335c693759220b33fb1ab51dedac52b286d4f4753a80c12",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-032",
+      "legacy_name": "Basophils",
+      "row_sha256": "c593231e4175fcf881e0d3509ce2571d2589fe4ff053af2f6cce3b50ea9a2738",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-033",
+      "legacy_name": "ESR",
+      "row_sha256": "0bedfb5113adaeb1aed808ebefec59635b14e9b2613c3c1c75ba78150bd9f315",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-034",
+      "legacy_name": "Total Bilirubin",
+      "row_sha256": "0c442e0e1713a999e68c6e148ab2d0c57773ca1139cda19d8e2f79c4369311ee",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-035",
+      "legacy_name": "ALP",
+      "row_sha256": "ae9fd6fda3461465b38c15861981e04f78b23d7bb751a246d0e07d95e476f85c",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-036",
+      "legacy_name": "GGT",
+      "row_sha256": "588f46c1c083a2e7b834d64afd1b93ad4a42160fe906358051657ec997415a66",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-037",
+      "legacy_name": "Total Protein",
+      "row_sha256": "890e44923072b559b5ec0ff4f9ff557849c324d3d2bc1e0bb60d1d58b7c562d7",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-038",
+      "legacy_name": "Albumin",
+      "row_sha256": "e6e5968f45059d679da6246ce0fb57da96dedce086428ae0d06de9f3d03d9582",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-039",
+      "legacy_name": "Globulins",
+      "row_sha256": "e0d7a780f92cf2e64e49cc8401f55217d504346597dfbec07e2b7a66d711b238",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-040",
+      "legacy_name": "Urea",
+      "row_sha256": "a2fe0ba94961a3d955a06d720fb2ad65b519e1e3f2219e52141ee67e3ad3e196",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-041",
+      "legacy_name": "Calcium",
+      "row_sha256": "55bbd5e229453677830a2e4a1a25bcb9cae5c9878b3dd49051fd66a37b2fc3c2",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-042",
+      "legacy_name": "Adjusted Calcium",
+      "row_sha256": "666a1f3ca876ac33297fbf17b40e4e7784a290a6ab2a2d8de3d26505a24563f1",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-043",
+      "legacy_name": "Phosphate",
+      "row_sha256": "17fb53fb143c19da2d08b91430b252e234d03439c4863be2bd391ec89ede4e89",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-044",
+      "legacy_name": "Urate",
+      "row_sha256": "43fcf794bbc15adefa0146d3ffd6fa3862c6f767b1cbc290c03f0d04b39a72b6",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-045",
+      "legacy_name": "Sodium",
+      "row_sha256": "10d580a9d7f5eb99eabf9aa27fa46a6396f66e1e083b173d82e966c10490177b",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-046",
+      "legacy_name": "Potassium",
+      "row_sha256": "5f177bdbd690ee810c83b73fce3db3489c9765cdf4efbea920309ae0934a7bc3",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-047",
+      "legacy_name": "Chloride",
+      "row_sha256": "b4b18f027ad514e46edab9bb29bdbc442cf7adf6a4429e3d343c750800d031ad",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-048",
+      "legacy_name": "Bicarbonate",
+      "row_sha256": "32dacd3343bfb5cf0b1bf617fe0a5bf7cc6ed62cabd37de2028ec24d30da6f13",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-049",
+      "legacy_name": "Magnesium",
+      "row_sha256": "0d2e967ee3aa42f8d3dddad0d3bfb95ff6e7cdaddeb39d577a39980174b58353",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-050",
+      "legacy_name": "Iron",
+      "row_sha256": "9e3c5ba1a20cb8d1027b93b4b8d072e1276c3e9509dcd02097aca5ec7d4f1f98",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-051",
+      "legacy_name": "UIBC",
+      "row_sha256": "034535950df7d735765abb392af9166ba1bce29ae0d32553127535c1096b583e",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-052",
+      "legacy_name": "TIBC",
+      "row_sha256": "eb71c422e72a8d50733427738d96dae72ffb860e4f1baef02136da8ec3468e65",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-053",
+      "legacy_name": "Transferrin",
+      "row_sha256": "10ada24e08d00bd66601a996531158bac48cc9dadfa55083fc158622823d825b",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-054",
+      "legacy_name": "Transferrin Saturation",
+      "row_sha256": "f5c16244274638bb6ffff5ece4fe7f2b18ed365c74231262ed9afeaab14dcea1",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-055",
+      "legacy_name": "Free T3",
+      "row_sha256": "16ac9b0a595ccf5b7a2c445dd1ff1cdaeba892ae0d270b5e5d3ef146ed063a64",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-056",
+      "legacy_name": "Cortisol",
+      "row_sha256": "4e461a0a55812dec9c71ee6b4e39aeade5ea2a3284a612b16356d34253ddf6a0",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-057",
+      "legacy_name": "Insulin",
+      "row_sha256": "609fdfad4e4527324c85b745fb73d41c848ebf852b0ea0b8298f9e954bc99991",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-058",
+      "legacy_name": "PSA",
+      "row_sha256": "0fc8d1bfc8e3a9938649e436d62e2e175ef1e5a940fc82bddd8f8abe56573bfa",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-059",
+      "legacy_name": "Folate",
+      "row_sha256": "1bd49439509c6029fe986c1f67f0b516fc74c205710ac1b368d552816e9a2029",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-060",
+      "legacy_name": "Zinc",
+      "row_sha256": "a64cdb944b38386865cba4cf718ed2ebbfd666ffaa97601a446c839f00bf8cbc",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-061",
+      "legacy_name": "Copper",
+      "row_sha256": "8b8b85d77dabb0f32e6b06e81c5041306ea177cc520965cc4955b4e46e5aaa35",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-062",
+      "legacy_name": "Fibrinogen",
+      "row_sha256": "ce14eb256776e2c8364e1ae68e47b936d7d74c40c3e36bcd0855791852e9ebed",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-063",
+      "legacy_name": "HsCRP",
+      "row_sha256": "27233801e897836811cee373f62e31348f0ba245a6212e586d3b7ee11a610da5",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-064",
+      "legacy_name": "Testosterone (Male)",
+      "row_sha256": "c57c37d7b118af2cda608e107b105a38ec66aa0b69fae15a00eec04302d9128d",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-065",
+      "legacy_name": "Testosterone (Female)",
+      "row_sha256": "47a1bfcab209d0c74e9fe8f9fd6cfbeefc0491c089ad221b12b950d321a8ee1d",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-066",
+      "legacy_name": "SHBG (Male)",
+      "row_sha256": "05bf5b4243a79cbccdf97ebdaaf9c3519827732fae7de032fa60cb298574c5e4",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-067",
+      "legacy_name": "SHBG (Female)",
+      "row_sha256": "cdffb207337cb751e818c02fec4d39ad1d06b3b0b6601481e4b41fe0f9dd202f",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-068",
+      "legacy_name": "LH (Male)",
+      "row_sha256": "be87e092c061e2b0e201819ca321deeeddc35ddae250cda2de8caccee003090e",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-069",
+      "legacy_name": "LH (Female)",
+      "row_sha256": "03ff0f7c1c2bb21fbc60d36b77d6d556514fae985eb2d35582505c2b63bd3433",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-070",
+      "legacy_name": "FSH (Male)",
+      "row_sha256": "4319db8ad57ad92ba662d9acc24ddbee82af7e25858923a13842a2501e198b91",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-071",
+      "legacy_name": "FSH (Female)",
+      "row_sha256": "d673288756fa0fd28f02d1ac92d66f3dcf2b6d72c5301a6b82bbdd51329e2de5",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-072",
+      "legacy_name": "Estradiol (Male)",
+      "row_sha256": "47841a91c0d0fcf295fa8783ca61df0d54518d52056d8fcfc43329e1da79a1e2",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-073",
+      "legacy_name": "Estradiol (Female)",
+      "row_sha256": "452a3a4e81a00c368d8062bacfa617c57191dcc8aa39f75422b70a4f744392ce",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-074",
+      "legacy_name": "Progesterone (Male)",
+      "row_sha256": "bc92bee0119f47d4ecdee6dff1137b79e6135da4f659c15dfedfd02f66f9dcca",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-075",
+      "legacy_name": "Progesterone (Female)",
+      "row_sha256": "0c853b18bd763b93db8c6532a5b72fa8454de770c055604c2be860e8417f1fa1",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-076",
+      "legacy_name": "Prolactin (Male)",
+      "row_sha256": "9d1f0a30cff7dd4058b841fd4bdbde7effd84c9f65b59488264a1bcd2d3b19a9",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-077",
+      "legacy_name": "Prolactin (Female)",
+      "row_sha256": "00042535adb7b1c3b4d761bee4244243916d0ee5204146b0cf90bd1653c2a3ce",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-078",
+      "legacy_name": "DHEA-S (Male)",
+      "row_sha256": "8a48d389d835d54457ffab2da979463ff303f60327def417a49271c579f2eaf1",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-079",
+      "legacy_name": "DHEA-S (Female)",
+      "row_sha256": "9dd54d347d0db71d0a0c3b42c4138cfea04374ea809c3b33f56b546c32d8174e",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-080",
+      "legacy_name": "Reverse T3",
+      "row_sha256": "d34c1e8931f297ba4f82505d2315f7c8ed345447fea4b6b0a8022a13cf3b59f2",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-081",
+      "legacy_name": "Total T3",
+      "row_sha256": "4fc537f5d90e4177e817894b657bc1703d2624c25fde6bfaa0a28dc78f8a86d1",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-082",
+      "legacy_name": "Total T4",
+      "row_sha256": "a79056f57708bac32e74bad98ab76941d4781646825c2aa7886a456376bd5f96",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-083",
+      "legacy_name": "Thyroid Peroxidase Ab",
+      "row_sha256": "fe9383e696a863c0e36560e3e4a632cd3a2b658fa7532ee0285b860124fadf5b",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-084",
+      "legacy_name": "Thyroglobulin Ab",
+      "row_sha256": "ac7960079d9f46b2005cffa5c989be1c770678b86e2a60cb7e32937b01ecd534",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-085",
+      "legacy_name": "Selenium",
+      "row_sha256": "143dd680dcfaa6cc83e84006b9e17bb2681f6c99caf4a1ce9d52e9697e9bc5c2",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-086",
+      "legacy_name": "Vitamin A",
+      "row_sha256": "962866228955207217834c2f0502ac596c4ac556241cdaf1a6a424d7cc58684a",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-087",
+      "legacy_name": "Vitamin E",
+      "row_sha256": "3a53456e41fc19e99ea3236ccf6d31ed57b785cfb88ecd002359bbe7f5fb7d99",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-088",
+      "legacy_name": "Lp(a)",
+      "row_sha256": "b3edc2de6dce9830da77428e0b3685836422ba8538a627b7dda0d17ced69581e",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-089",
+      "legacy_name": "ApoB",
+      "row_sha256": "6d36ed536c80838b6ea4375a35a2b9b70bd150ad5b7464e593e2cb5a1aa2816c",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-090",
+      "legacy_name": "ApoA1",
+      "row_sha256": "7d7bcf353fdc7411e81703e3fbcda902149778107228d03be6114194ff35504f",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-091",
+      "legacy_name": "Troponin I",
+      "row_sha256": "1c1556a83a914c006ee32af19c09a823c45a2a090ef749a6b35c435664694332",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-092",
+      "legacy_name": "Troponin T",
+      "row_sha256": "7e6850cc3cec86c50d05604f58e5042bb8b58c92937ac8a794a21daa3073c043",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-093",
+      "legacy_name": "BNP",
+      "row_sha256": "cc5bea0c6e518e9d2c93a4b592bd05348df97eb4509146fd4698fd432466e0ac",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-094",
+      "legacy_name": "NT-proBNP",
+      "row_sha256": "efa98a29023dbcc2b31ac905cfb34aa2a5122612a824664677d8bc049f41d8a6",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-095",
+      "legacy_name": "IL-6",
+      "row_sha256": "0f629b441912e035b131fa106f519c258dcc402f8dd72378fe16931d3a9aaeab",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-096",
+      "legacy_name": "Direct Bilirubin",
+      "row_sha256": "905405f17051c04ed731f131eb932472b0a1515f790abc449dcbf219e1f700c5",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-097",
+      "legacy_name": "LDH",
+      "row_sha256": "e69f39ca11b2f933246eedb26ef18c8409594165190b1a5ccfe7ba0125623611",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-098",
+      "legacy_name": "Cystatin C",
+      "row_sha256": "aea90a842999cacca011d57e983ee85249d7bc6450f4af53c8b3e9c10e307d70",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-099",
+      "legacy_name": "Microalbumin",
+      "row_sha256": "46194f88bf394aa2f31eecd67e3f48442d4cd799d9e38c2844852d8bb843811f",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-100",
+      "legacy_name": "UACR",
+      "row_sha256": "694dc2adace44c32b69bbee87ec668aae021569f74193bb3746da3db01fd7e9a",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-101",
+      "legacy_name": "Lead (Blood)",
+      "row_sha256": "ade0cba219b1862e67dcd3bb122559768f851a472dd0c5143a0ba01110a9b85b",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-102",
+      "legacy_name": "Mercury (Blood)",
+      "row_sha256": "1636860a5831094f7ff7d106e63da04f04a242565950cf45558b47d9f7999cec",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-103",
+      "legacy_name": "Arsenic (Urine)",
+      "row_sha256": "a4f359f058e7a4a803055360bb0c7e9d836d500da607b829f2d23134c5c1125f",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    },
+    {
+      "legacy_key": "legacy-104",
+      "legacy_name": "Calprotectin",
+      "row_sha256": "4be5092fb67907d70fc198fddfc89f8e5c9a5f2a6391cb44d665ad1e3468a67c",
+      "status": "pending",
+      "owner": "catalogue-curation",
+      "reason": "Legacy record awaits source verification and disposition.",
+      "concept_key": null,
+      "retirement_reason": null
+    }
+  ]
+}

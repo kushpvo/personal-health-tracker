@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Catalogue seed release source manifest",
+  "description": "Provenance for a curated seed release. Matching this schema is one input to approval.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "seed_release", "importer_version", "validator_version", "review", "sources"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "seed_release": {"$ref": "#/$defs/text"},
+    "importer_version": {"$ref": "#/$defs/text"},
+    "validator_version": {"$ref": "#/$defs/text"},
+    "review": {"$ref": "#/$defs/review"},
+    "sources": {
+      "type": "object",
+      "description": "Source records keyed by the stable source identifier referenced by catalogue evidence.",
+      "minProperties": 1,
+      "propertyNames": {"pattern": "^[a-z][a-z0-9._-]*$"},
+      "additionalProperties": {"$ref": "#/$defs/source"}
+    }
+  },
+  "$defs": {
+    "text": {"type": "string", "pattern": "\\S"},
+    "date": {"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "citation",
+        "publisher",
+        "upstream_release",
+        "upstream_release_date",
+        "retrieved_on",
+        "imported_on",
+        "sha256",
+        "license",
+        "review"
+      ],
+      "properties": {
+        "url": {"type": "string", "format": "uri", "pattern": "^https?://"},
+        "citation": {"$ref": "#/$defs/text"},
+        "publisher": {"$ref": "#/$defs/text"},
+        "upstream_release": {"$ref": "#/$defs/text"},
+        "upstream_release_date": {"anyOf": [{"$ref": "#/$defs/date"}, {"type": "null"}]},
+        "retrieved_on": {"$ref": "#/$defs/date"},
+        "imported_on": {"$ref": "#/$defs/date"},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "license": {"$ref": "#/$defs/license"},
+        "review": {"$ref": "#/$defs/review"}
+      }
+    },
+    "license": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state", "terms", "attribution", "use_restrictions"],
+      "properties": {
+        "state": {"enum": ["pending", "verified_permitted", "restricted", "prohibited"]},
+        "terms": {"$ref": "#/$defs/text"},
+        "attribution": {"$ref": "#/$defs/text"},
+        "use_restrictions": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/text"},
+          "uniqueItems": true
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "reviewer", "reviewed_on", "change_notes"],
+      "properties": {
+        "status": {"enum": ["pending", "approved", "rejected"]},
+        "reviewer": {"anyOf": [{"$ref": "#/$defs/text"}, {"type": "null"}]},
+        "reviewed_on": {"anyOf": [{"$ref": "#/$defs/date"}, {"type": "null"}]},
+        "change_notes": {"$ref": "#/$defs/text"}
+      },
+      "if": {"properties": {"status": {"const": "pending"}}},
+      "then": {
+        "properties": {
+          "reviewer": {"type": "null"},
+          "reviewed_on": {"type": "null"}
+        }
+      },
+      "else": {
+        "properties": {
+          "reviewer": {"$ref": "#/$defs/text"},
+          "reviewed_on": {"$ref": "#/$defs/date"}
+        }
+      }
+    }
+  }
+}

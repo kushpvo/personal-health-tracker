@@ -89,12 +89,17 @@ function fmtTick(v: number): string {
 }
 
 export default function TrendChart({ biomarker, results, supplementPeriods = [], chartFromDate, chartToDate }: Props) {
-  if (results.length === 0) {
-    return <p className="text-sm text-gray-400">No data points yet.</p>;
+  const datedResults = results.filter((r) => r.sample_date != null);
+  if (datedResults.length === 0) {
+    return <p className="text-sm text-gray-400">No dated results to chart.</p>;
+  }
+  const chartUnit = datedResults[0].unit;
+  if (!chartUnit || datedResults.some((r) => r.unit !== chartUnit)) {
+    return <p className="text-sm text-gray-400">These units cannot share a trend chart. See the reported values in the history below.</p>;
   }
 
-  const data: ChartPoint[] = results.map((r) => ({
-    date: r.sample_date ?? String(r.report_id),
+  const data: ChartPoint[] = datedResults.map((r) => ({
+    date: r.sample_date!,
     value: r.value,
     zone: r.zone as Zone,
     reportName: r.report_name,
@@ -102,8 +107,8 @@ export default function TrendChart({ biomarker, results, supplementPeriods = [],
   }));
 
   const { optimal_min, optimal_max, sufficient_min, sufficient_max } = biomarker;
-  const hasOptimal = optimal_min != null && optimal_max != null;
-  const hasSufficient = sufficient_min != null && sufficient_max != null;
+  const hasOptimal = chartUnit === biomarker.default_unit && optimal_min != null && optimal_max != null;
+  const hasSufficient = chartUnit === biomarker.default_unit && sufficient_min != null && sufficient_max != null;
 
   // Build domain from data values AND all reference range boundaries so
   // ticks are always clean numbers — no ifOverflow surprises.

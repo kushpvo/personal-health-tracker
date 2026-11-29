@@ -77,8 +77,8 @@ export default function ExportPage() {
         Array.from(selectedBiomarkers),
         Array.from(selectedSupplements)
       );
-    } catch (e: any) {
-      setError(e.message || "Export failed");
+    } catch (error: unknown) {
+      setError(error instanceof Error && error.message ? error.message : "Export failed");
     } finally {
       setExporting(false);
     }

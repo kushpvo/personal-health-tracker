@@ -15,18 +15,18 @@ Upload PDF or image lab reports and let the app automatically extract your bioma
 ## Features
 
 - **Automatic OCR extraction** — Upload a PDF or photo of any lab report; the app reads values automatically using Tesseract OCR
-- **Review & correct** — Edit misread values, relink biomarkers, add or delete rows before saving to your history
-- **71 built-in biomarkers** across CBC, Lipids, Metabolic, Hormones, Thyroid, Vitamins, Liver, Iron Studies, Inflammation, Minerals, Coagulation, and Cancer Markers
+- **Review & correct** — Edit misread values, relink biomarkers, and add or delete rows on the report review screen
+- **104 built-in biomarker definitions** across categories including CBC, lipids, metabolic tests, hormones, thyroid, and iron studies
 - **Sex-aware reference ranges** — Set your biological sex in profile settings for more accurate optimal/sufficient range matching
 - **Trend charts** — Plot any biomarker over time with color-coded zone bands (optimal, sufficient, out-of-range)
 - **Supplement & medication log** — Track doses and visualize them as overlays on your biomarker trend charts
 - **Trend alerts** — Dashboard flags biomarkers with ≥20% change or zone crossings between the last two results
-- **Unit switching** — Change display units (e.g. mg/dL ↔ mmol/L) and all historical values convert retroactively
+- **Unit handling** — The tracker uses catalogue conversion rules where available and keeps unsupported units visible in the result history
 - **Custom PDF export** — Generate a personalized PDF summary with selected biomarkers, charts, and supplement lists
 - **Multi-user with admin panel** — Each user sees only their own data; admins can create accounts, reset passwords, and impersonate users
 - **Search & filter** — Filter reports by date range; search and filter biomarkers by name or category
 - **Report tags & notes** — Tag reports (e.g. "Annual Physical, Fasting") and add private notes to individual results
-- **Unknown biomarker resolution** — Link unrecognized lab names to known biomarkers so future uploads match automatically
+- **Unknown biomarker resolution** — Link unrecognized lab names on your reports to known biomarkers
 - **Dark mode** — Toggle between light and dark themes; preference is remembered
 - **ARM64 support** — Prebuilt images available for both AMD64 and ARM64 (Apple Silicon, Raspberry Pi, etc.)
 
@@ -99,7 +99,7 @@ Your data is preserved in the Docker volume `health-tracker-data`.
 
 If you prefer to run directly on your machine:
 
-**Requirements:** Python 3.12, Node.js 20, Tesseract OCR, and poppler
+**Requirements:** Python 3.12, Node.js 22, Tesseract OCR, and Poppler
 
 ```bash
 # macOS example
@@ -108,6 +108,7 @@ brew install tesseract poppler
 # Backend
 cd backend
 pip install -r requirements.txt
+export SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_hex(32))')"
 uvicorn app.main:app --host 0.0.0.0 --port 8080
 
 # Frontend (in a new terminal)
@@ -124,7 +125,7 @@ The Vite dev server proxies API requests to the backend automatically.
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `SECRET_KEY` | *(required)* | Cryptographic key for signing login tokens. Generate once and keep secret. |
+| `SECRET_KEY` | *(required)* | Generated signing key of at least 32 characters. Store it securely and reuse it across restarts. For the checked-in Compose file, set it in the environment or a local `.env` file. |
 | `DATA_DIR` | `./data` | Where SQLite and uploaded files are stored. |
 | `MAX_UPLOAD_MB` | `50` | Maximum lab report file size. |
 | `ALLOWED_ORIGINS` | *(auto)* | Only needed if accessing the API from a different domain than the app. |

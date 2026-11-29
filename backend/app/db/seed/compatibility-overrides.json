@@ -1,0 +1,11 @@
+{
+  "Lp(a)": {
+    "loinc_code": null,
+    "description": "Lipoprotein(a) measurement. Keep results in the units reported by the laboratory.",
+    "unit_conversions": {},
+    "optimal_min": null,
+    "optimal_max": null,
+    "sufficient_min": null,
+    "sufficient_max": null
+  }
+}

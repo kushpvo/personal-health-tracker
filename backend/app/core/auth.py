@@ -13,7 +13,16 @@ from sqlalchemy.orm import Session
 from app.db.database import get_db
 from app.db.models import User
 
-SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-key-change-in-production")
+def _load_secret() -> str:
+    secret = os.getenv("SECRET_KEY", "")
+    placeholders = {"dev-secret-key-change-in-production", "change-me-in-production",
+                    "replace-with-your-generated-key"}
+    if len(secret.strip()) < 32 or secret.strip() in placeholders:
+        raise RuntimeError("SECRET_KEY must be a generated secret of at least 32 characters.")
+    return secret
+
+
+SECRET_KEY = _load_secret()
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 15
 REFRESH_TOKEN_EXPIRE_DAYS = 30
@@ -61,12 +70,30 @@ def create_access_token(
 
 def _decode_token(token: str) -> dict:
     try:
-        return jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
-    except JWTError as exc:
+        payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM], options={"require_exp": True})
+        if int(payload["sub"]) <= 0:
+            raise ValueError("Invalid subject")
+        if payload.get("acting_as") is not None and int(payload["acting_as"]) <= 0:
+            raise ValueError("Invalid target")
+        return payload
+    except (JWTError, KeyError, TypeError, ValueError) as exc:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid or expired token",
         ) from exc
+
+
+def _validated_user(payload: dict, db: Session) -> User:
+    user = db.query(User).filter(User.id == int(payload["sub"])).first()
+    if not user or not user.is_active:
+        raise HTTPException(status_code=401, detail="User not found or inactive")
+    if payload.get("acting_as") is not None:
+        if user.role != "admin":
+            raise HTTPException(status_code=403, detail="Admin access required for impersonation")
+        target = db.query(User).filter(User.id == int(payload["acting_as"])).first()
+        if not target or not target.is_active:
+            raise HTTPException(status_code=401, detail="Impersonation target not found or inactive")
+    return user
 
 
 def get_current_user(
@@ -74,13 +101,7 @@ def get_current_user(
     db: Session = Depends(get_db),
 ) -> User:
     payload = _decode_token(credentials.credentials)
-    user = db.query(User).filter(User.id == int(payload["sub"])).first()
-    if not user or not user.is_active:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="User not found or inactive",
-        )
-    return user
+    return _validated_user(payload, db)
 
 
 def get_admin_user(current_user: User = Depends(get_current_user)) -> User:
@@ -97,11 +118,6 @@ def get_effective_user_id(
     db: Session = Depends(get_db),
 ) -> int:
     payload = _decode_token(credentials.credentials)
-    user = db.query(User).filter(User.id == int(payload["sub"])).first()
-    if not user or not user.is_active:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="User not found or inactive",
-        )
+    user = _validated_user(payload, db)
     acting_as = payload.get("acting_as")
     return int(acting_as) if acting_as else user.id

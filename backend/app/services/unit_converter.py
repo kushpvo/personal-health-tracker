@@ -9,6 +9,18 @@ def normalize_unit(unit: str) -> str:
     return unit
 
 
+def legacy_zone(value: float, unit: str, biomarker: Biomarker) -> str:
+    if not unit or normalize_unit(unit) != normalize_unit(biomarker.default_unit or ""):
+        return "unknown"
+    optimal = biomarker.optimal_min, biomarker.optimal_max
+    sufficient = biomarker.sufficient_min, biomarker.sufficient_max
+    if all(bound is not None for bound in optimal) and optimal[0] <= value <= optimal[1]:
+        return "optimal"
+    if all(bound is not None for bound in sufficient):
+        return "sufficient" if sufficient[0] <= value <= sufficient[1] else "out_of_range"
+    return "unknown"
+
+
 def _get_conversion_factor(conversion_entry) -> Tuple[float, float]:
     """Extract factor and offset from a conversion entry.
 

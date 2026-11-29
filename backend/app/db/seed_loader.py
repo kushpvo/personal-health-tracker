@@ -4,18 +4,22 @@ from sqlalchemy.orm import Session
 from app.db.models import Biomarker, ReportResult, Report, User
 
 SEED_PATH = os.path.join(os.path.dirname(__file__), "seed", "biomarkers.json")
+OVERRIDES_PATH = os.path.join(os.path.dirname(__file__), "seed", "compatibility-overrides.json")
 
 
 def load_biomarkers(db: Session) -> None:
     """Insert new biomarkers and sync existing ones from JSON."""
     with open(SEED_PATH, "r") as f:
         entries = json.load(f)
+    with open(OVERRIDES_PATH, encoding="utf-8") as f:
+        overrides = json.load(f)
 
     existing = {b.name: b for b in db.query(Biomarker).all()}
     added = 0
     updated = 0
 
     for entry in entries:
+        entry = {**entry, **overrides.get(entry["name"], {})}
         seed_aliases = [a.lower() for a in entry.get("aliases", [])]
 
         if entry["name"] not in existing:
